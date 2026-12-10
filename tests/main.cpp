@@ -51,9 +51,14 @@ void testMessages()
     }
 
     const auto en = msg::fromLocale("en_US"), zh = msg::fromLocale("zh_CN");
-    require(msg::kHelp[1].get(en).starts_with("/ensk bedrock [Xbox gamertag]") &&
-                msg::kHelp[1].get(zh).starts_with("/ensk bedrock [Xbox 昵称]"),
-            "localized help preserves the command");
+    for (const auto &line : msg::kHelp) {
+        require(line.get(en).starts_with("/sk ") && line.get(zh).starts_with("/sk "),
+                "localized help uses the primary command");
+    }
+    for (const auto &line : msg::kAvatarHelp) {
+        require(line.get(en).starts_with("/sk avatar ") && line.get(zh).starts_with("/sk avatar "),
+                "localized Persona help shows the avatar subcommand");
+    }
     require(msg::kNoModel.get(en) != msg::kNoModel.get(zh) &&
                 msg::kAvatarPermission.get(en) != msg::kAvatarPermission.get(zh),
             "lookup and permission errors have both languages");

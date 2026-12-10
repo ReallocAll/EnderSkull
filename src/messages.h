@@ -41,25 +41,28 @@ template <typename... Args> struct Format {
 };
 
 inline constexpr Text kHelp[]{
-    {"/ensk — Get your own Bedrock head.", "/ensk — 生成自己的 Bedrock 头颅。"},
-    {"/ensk bedrock [Xbox gamertag] — Get an online player's head, or look up an offline player if enabled.",
-     "/ensk bedrock [Xbox 昵称] — 在线直接获取；离线需服主开启查询。"},
-    {"/ensk java <username> — Get a Java player's head, even if they are offline.",
-     "/ensk java <用户名> — 生成 Java 玩家头颅，无需在线。"},
-    {"/ensk texture <hash or Mojang URL> — Get a head from a Java skin texture.",
-     "/ensk texture <哈希或 Mojang URL> — 生成 Java 材质头颅。"},
-    {"/ensk avatar [online player] — Preview a player's full appearance.",
-     "/ensk avatar [在线玩家名] — 实验性全身外观预览。"},
-    {"/ensk avatar head|full — Switch the preview; head requires the EnderSkull Head Mask pack.",
-     "/ensk avatar head|full — 切换预览；head 需要服务器下发遮罩资源包。"},
-    {"/ensk avatar give [online player] — Get a placeable Persona head.",
-     "/ensk avatar give [在线玩家名] — 发放可放置的 Persona 头颅。"},
-    {"/ensk avatar original|named — Switch skin IDs for comparison; /ensk avatar clear removes the preview.",
-     "/ensk avatar original|named — 对照预览的皮肤 ID；/ensk avatar clear 清除预览。"},
-    {"/ensk avatar rejoin — Rejoin to capture your appearance without changing skins.",
-     "/ensk avatar rejoin — 重连时采集自己当前的外观，不用换肤。"},
-    {"Equip a Persona head in the helmet slot. Only other players see its custom appearance.",
-     "将 Persona 头颅放入头盔槽即可佩戴；自定义外观只向旁观者显示。"},
+    {"/sk — Get your own Bedrock head.", "/sk — 获取自己的 Bedrock 头颅。"},
+    {"/sk bedrock [Xbox gamertag] — Get a Bedrock head. Offline lookup depends on server settings.",
+     "/sk bedrock [Xbox 昵称] — 获取 Bedrock 头颅。离线查询需服主开启。"},
+    {"/sk java <username> — Get a Java player's head, even if they are offline.",
+     "/sk java <用户名> — 获取 Java 玩家头颅，无需在线。"},
+    {"/sk texture <hash or Mojang URL> — Get a head from a Java skin texture.",
+     "/sk texture <哈希或 Mojang URL> — 用指定材质获取头颅。"},
+};
+
+inline constexpr Text kAvatarHelp[]{
+    {"/sk avatar [online player] — Preview a player's full appearance.",
+     "/sk avatar [在线玩家名] — 预览玩家的全身外观。"},
+    {"/sk avatar head|full [online player] — Switch preview modes. Head mode requires the Head Mask pack.",
+     "/sk avatar head|full [在线玩家名] — 切换头部或全身预览。头部模式需要遮罩资源包。"},
+    {"/sk avatar give [online player] — Get a placeable Persona head.",
+     "/sk avatar give [在线玩家名] — 获取可放置的 Persona 头颅。"},
+    {"/sk avatar rejoin — Rejoin to capture your current appearance.",
+     "/sk avatar rejoin — 重连以采集自己的当前外观。"},
+    {"/sk avatar clear — Clear the preview and cancel any pending capture.",
+     "/sk avatar clear — 清除预览并取消等待中的采集。"},
+    {"/sk avatar original|named [online player] — Compare the original and separate preview skin IDs.",
+     "/sk avatar original|named [在线玩家名] — 对照原始和独立的预览皮肤 ID。"},
 };
 
 inline constexpr Text kInGameOnly{"Run this command in-game.", "请在游戏内使用该指令。"};
@@ -74,8 +77,8 @@ inline constexpr Text kInventoryFull{"Your inventory is full.", "背包已满。
 inline constexpr Format<std::string_view> kPlayerHead{"{}'s Head", "{} 的头颅"};
 inline constexpr Format<std::string_view> kIssued{"Received: {}", "已发放：{}"};
 
-inline constexpr Text kAvatarPermission{"You do not have permission to preview appearances.",
-                                        "你没有外观预览权限。"};
+inline constexpr Text kAvatarPermission{"You do not have permission to use Persona commands.",
+                                        "你没有使用 Persona 指令的权限。"};
 inline constexpr Text kAvatarCleared{"Cleared the appearance preview and any pending request.",
                                      "已清除外观预览或等待请求。"};
 inline constexpr Text kHeadMaskRequired{
@@ -102,8 +105,8 @@ inline constexpr Text kHeadOnly{"head-only", "头部"};
 inline constexpr Text kFullBody{"full-body", "全身"};
 inline constexpr Text kOriginalId{"original ID", "原 ID"};
 inline constexpr Text kSeparateId{"separate ID", "独立 ID"};
-inline constexpr Text kNotPersona{"That appearance is not Persona. Use /ensk bedrock for classic skins.",
-                                  "这不是 Persona 外观。普通皮肤请用 /ensk bedrock。"};
+inline constexpr Text kNotPersona{"That appearance is not Persona. Use /sk bedrock for classic skins.",
+                                  "这不是 Persona 外观。普通皮肤请用 /sk bedrock。"};
 inline constexpr Text kPersonaSaveFailed{"Could not save the Persona snapshot. No item was given.",
                                          "这份 Persona 外观无法保存，没有发放物品。"};
 inline constexpr Text kPersonaHead{"Persona Head", "Persona 头颅"};

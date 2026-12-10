@@ -32,6 +32,7 @@ namespace {
 
 namespace msg = messages;
 
+constexpr char kAvatarPermission[] = "enderskull.avatar";
 constexpr auto kHeadItem = endstone::ItemTypeId::minecraft("player_head");
 constexpr std::string_view kHeadBlock = "minecraft:player_head";
 const std::string kSkinTag = "EnderSkull";
@@ -309,6 +310,11 @@ void sendUsage(const endstone::CommandSender &sender)
     const auto language = serverLanguage(sender.getServer());
     for (const auto &line : msg::kHelp) {
         sender.sendMessage(std::string(line.get(language)));
+    }
+    if (sender.hasPermission(kAvatarPermission)) {
+        for (const auto &line : msg::kAvatarHelp) {
+            sender.sendMessage(std::string(line.get(language)));
+        }
     }
 }
 
@@ -643,7 +649,7 @@ class EnderSkullPlugin : public endstone::Plugin {
 
     void handleAvatar(endstone::Player &viewer, const std::vector<std::string> &args)
     {
-        if (!viewer.hasPermission("enderskull.avatar")) {
+        if (!viewer.hasPermission(kAvatarPermission)) {
             replyError(viewer, msg::kAvatarPermission);
             return;
         }
@@ -1339,15 +1345,16 @@ class EnderSkullPlugin : public endstone::Plugin {
 ENDSTONE_PLUGIN("enderskull", "0.9.0", enderskull::EnderSkullPlugin)
 {
     description = "EnderSkull: Bedrock / Java / Persona";
-    command("enderskull")
-        // Endstone registers this static metadata before onEnable; localized usage is /ensk help.
-        .description("EnderSkull: Bedrock / Java / Persona")
+    command("sk")
+        .description("Get player heads and preview Persona appearances")
         // Bedrock 2225 resolves overlapping optional overloads too early. Dispatch a single grammar here.
-        .usages("/enderskull [mode_or_player: str] [value: str] [player: str]")
-        .aliases("ensk")
+        .usages("/sk [mode_or_player: str] [value: str] [player: str]")
+        .aliases("enderskull")
         .permissions("enderskull.use");
-    permission("enderskull.use").description("EnderSkull").default_(endstone::PermissionDefault::Operator);
-    permission("enderskull.avatar")
-        .description("EnderSkull Persona")
+    permission("enderskull.use")
+        .description("Use EnderSkull commands")
+        .default_(endstone::PermissionDefault::Operator);
+    permission(enderskull::kAvatarPermission)
+        .description("Preview Persona appearances and get Persona heads")
         .default_(endstone::PermissionDefault::Operator);
 }
